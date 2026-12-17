@@ -86,3 +86,49 @@
 - NOT NULL: `name`, `address`, `is_open`, `created_at`.
 - DEFAULT: `is_open = TRUE`, `created_at = now()`, `id = gen_random_uuid()`.
 - `name` namerno nema UNIQUE: restorane identifikujemo po `id`, a dva lokala mogu imati isto ime.
+
+## Eksperimenti sa ograničenjima
+
+### 1. Brisanje restorana koji ima kategorije
+
+**Komanda:**
+
+```sql
+DELETE FROM restaurants WHERE name = 'Kod Mike';
+```
+
+**Rezultat:** baza je odbila brisanje, greška `23503` (foreign key violation).
+
+**Zašto:** `categories.restaurant_id` ima `REFERENCES restaurants(id)` bez `ON DELETE`, pa važi podrazumevano ponašanje: restoran ne može da se obriše dok na njega pokazuje bar jedna kategorija. Inače bi kategorije ostale da pokazuju na restoran koji ne postoji.
+
+**Zašto je to dobro:** sprečava da se jednim brisanjem izgubi ceo jelovnik. Restoran koji treba privremeno isključiti zatvaramo sa `is_open = FALSE`, a podaci ostaju.
+
+### 2. Jelo sa negativnom cenom
+
+**Komanda:**
+
+```sql
+INSERT INTO menu_items (category_id, name, price)
+VALUES ('b0000000-0000-0000-0000-000000000001', 'Test jelo', -100);
+```
+
+**Rezultat:** baza je odbila unos, greška `23514` (check violation) za ograničenje `ck_menu_items_price_positive`.
+
+**Zašto:** kolona `price` ima ograničenje `CHECK (price > 0)`. Baza proverava uslov pri svakom upisu i izmeni, pa odbija i negativnu cenu i nulu.
+
+**Zašto je to dobro:** pogrešna cena ne može da uđe u bazu, čak ni kad aplikacija ima grešku. Negativna cena bi kasnije pokvarila ukupan iznos narudžbine.
+
+### 3. Kupac sa postojećim mejlom
+
+**Komanda:**
+
+```sql
+INSERT INTO customers (full_name, email, address)
+VALUES ('Test Kupac', 'marko.petrovic@example.com', 'Novi Sad');
+```
+
+**Rezultat:** baza je odbila unos, greška `23505` (unique violation) za ograničenje `uq_customers_email`.
+
+**Zašto:** kolona `email` ima ograničenje `UNIQUE`, pa dva kupca ne mogu imati isti mejl. Mejl `marko.petrovic@example.com` već pripada postojećem kupcu.
+
+**Zašto je to dobro:** mejl služi kupcu za prijavu, pa mora jednoznačno da odredi jedan nalog. Usput sprečava i pravljenje duplih naloga, npr. radi zloupotrebe promocija.
