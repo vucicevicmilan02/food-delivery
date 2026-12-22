@@ -18,4 +18,8 @@ public class RestaurantService {
     public List<Restaurant> getAll() {
         return restaurantRepository.findAll();
     }
+
+    public Restaurant create(Restaurant restaurant) {
+        return restaurantRepository.save(restaurant);
+    }
 }

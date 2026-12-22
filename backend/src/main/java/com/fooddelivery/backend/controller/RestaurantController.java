@@ -2,9 +2,8 @@ package com.fooddelivery.backend.controller;
 
 import com.fooddelivery.backend.entity.Restaurant;
 import com.fooddelivery.backend.service.RestaurantService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +20,11 @@ public class RestaurantController {
     @GetMapping
     public List<Restaurant> getAll(){
         return restaurantService.getAll();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Restaurant create(@RequestBody Restaurant restaurant) {
+        return restaurantService.create(restaurant);
     }
 }
