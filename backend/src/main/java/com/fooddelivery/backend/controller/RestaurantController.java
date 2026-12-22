@@ -39,4 +39,10 @@ public class RestaurantController {
         return restaurantService.update(id, restaurant);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id){
+        restaurantService.delete(id);
+    }
+
 }

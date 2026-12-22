@@ -37,4 +37,9 @@ public class RestaurantService {
         return restaurantRepository.save(existing);
     }
 
+    public void delete(UUID id){
+        Restaurant existing = getById(id);
+        restaurantRepository.delete(existing);
+    }
+
 }
