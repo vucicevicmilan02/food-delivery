@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/restaurants")
@@ -27,4 +28,10 @@ public class RestaurantController {
     public Restaurant create(@RequestBody Restaurant restaurant) {
         return restaurantService.create(restaurant);
     }
+
+    @GetMapping("/{id}")
+    public Restaurant getById(@PathVariable UUID id) {
+        return restaurantService.getById(id);
+    }
+
 }

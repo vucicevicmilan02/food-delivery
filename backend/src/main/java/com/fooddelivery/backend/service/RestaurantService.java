@@ -5,6 +5,7 @@ import com.fooddelivery.backend.repository.RestaurantRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class RestaurantService {
@@ -22,4 +23,9 @@ public class RestaurantService {
     public Restaurant create(Restaurant restaurant) {
         return restaurantRepository.save(restaurant);
     }
+
+    public Restaurant getById(UUID id) {
+        return restaurantRepository.findById(id).orElseThrow();
+    }
+
 }
