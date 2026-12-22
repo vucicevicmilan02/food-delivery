@@ -34,4 +34,9 @@ public class RestaurantController {
         return restaurantService.getById(id);
     }
 
+    @PutMapping("/{id}")
+    public Restaurant update(@PathVariable UUID id, @RequestBody Restaurant restaurant) {
+        return restaurantService.update(id, restaurant);
+    }
+
 }

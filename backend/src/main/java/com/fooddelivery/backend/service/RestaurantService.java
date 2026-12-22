@@ -28,4 +28,13 @@ public class RestaurantService {
         return restaurantRepository.findById(id).orElseThrow();
     }
 
+    public Restaurant update(UUID id, Restaurant restaurant) {
+        Restaurant existing = getById(id);
+            existing.setName(restaurant.getName());
+            existing.setAddress(restaurant.getAddress());
+            existing.setPhone(restaurant.getPhone());
+            existing.setOpen(restaurant.isOpen());
+        return restaurantRepository.save(existing);
+    }
+
 }
