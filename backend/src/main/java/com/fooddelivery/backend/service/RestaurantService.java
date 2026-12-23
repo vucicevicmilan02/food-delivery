@@ -3,6 +3,8 @@ package com.fooddelivery.backend.service;
 import com.fooddelivery.backend.entity.Restaurant;
 import com.fooddelivery.backend.exception.NotFoundException;
 import com.fooddelivery.backend.repository.RestaurantRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,8 +19,8 @@ public class RestaurantService {
         this.restaurantRepository = restaurantRepository;
     }
 
-    public List<Restaurant> getAll() {
-        return restaurantRepository.findAll();
+    public Page<Restaurant> getAll(Pageable pageable) {
+        return restaurantRepository.findAll(pageable);
     }
 
     public Restaurant create(Restaurant restaurant) {

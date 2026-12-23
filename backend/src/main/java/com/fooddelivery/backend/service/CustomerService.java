@@ -3,6 +3,9 @@ package com.fooddelivery.backend.service;
 import com.fooddelivery.backend.entity.Customer;
 import com.fooddelivery.backend.exception.NotFoundException;
 import com.fooddelivery.backend.repository.CustomerRepository;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,8 +20,8 @@ public class CustomerService {
         this.customerRepository = customerRepository;
     }
 
-    public List<Customer> getAll(){
-        return customerRepository.findAll();
+    public Page<Customer> getAll(Pageable pageable){
+        return customerRepository.findAll(pageable);
     }
 
     public Customer getById(UUID id){

@@ -3,6 +3,9 @@ package com.fooddelivery.backend.controller;
 import com.fooddelivery.backend.entity.Restaurant;
 import com.fooddelivery.backend.service.RestaurantService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,8 +23,8 @@ public class RestaurantController {
     }
 
     @GetMapping
-    public List<Restaurant> getAll(){
-        return restaurantService.getAll();
+    public Page<Restaurant> getAll(@PageableDefault(size = 20, sort = "name") Pageable pageable){
+        return restaurantService.getAll(pageable);
     }
 
     @PostMapping
