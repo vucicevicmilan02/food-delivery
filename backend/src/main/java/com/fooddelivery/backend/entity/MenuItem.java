@@ -1,6 +1,10 @@
 package com.fooddelivery.backend.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -29,9 +33,13 @@ public class MenuItem {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
+    @NotNull
+    @Positive
     @Column(nullable = false)
     private BigDecimal price;
 
+    @NotBlank
+    @Size(max = 120)
     @Column(nullable = false)
     private String name;
 

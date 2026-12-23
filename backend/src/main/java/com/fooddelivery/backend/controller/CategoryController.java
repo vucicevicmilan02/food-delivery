@@ -2,6 +2,7 @@ package com.fooddelivery.backend.controller;
 
 import com.fooddelivery.backend.entity.Category;
 import com.fooddelivery.backend.service.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,12 +20,12 @@ public class CategoryController {
 
     @PostMapping("/restaurants/{id}/categories")
     @ResponseStatus(HttpStatus.CREATED)
-    public Category create(@PathVariable UUID id, @RequestBody Category category){
+    public Category create(@PathVariable UUID id, @Valid @RequestBody Category category){
         return categoryService.create(id, category);
     }
 
     @PutMapping("/categories/{id}")
-    public Category update(@PathVariable UUID id, @RequestBody Category category){
+    public Category update(@PathVariable UUID id, @Valid @RequestBody Category category){
         return categoryService.update(id, category);
     }
 

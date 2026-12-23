@@ -2,6 +2,7 @@ package com.fooddelivery.backend.controller;
 
 import com.fooddelivery.backend.entity.Customer;
 import com.fooddelivery.backend.service.CustomerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,12 +31,12 @@ public class CustomerController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Customer create(@RequestBody Customer customer){
+    public Customer create(@Valid @RequestBody Customer customer){
         return customerService.create(customer);
     }
 
     @PutMapping("/{id}")
-    public Customer update (@RequestBody Customer customer, @PathVariable UUID id){
+    public Customer update (@Valid @RequestBody Customer customer, @PathVariable UUID id){
         return customerService.update(id, customer);
     }
 

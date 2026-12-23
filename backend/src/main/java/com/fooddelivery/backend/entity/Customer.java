@@ -1,6 +1,9 @@
 package com.fooddelivery.backend.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.util.UUID;
 
@@ -12,14 +15,22 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @NotBlank
+    @Size(max = 120)
     @Column(nullable = false)
     private String fullName;
 
+    @Email
+    @NotBlank
+    @Size(max = 160)
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Size(max = 30)
     private String phone;
 
+    @NotBlank
+    @Size(max = 200)
     @Column(nullable = false)
     private String address;
 

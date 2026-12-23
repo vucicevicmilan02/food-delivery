@@ -2,6 +2,7 @@ package com.fooddelivery.backend.controller;
 
 import com.fooddelivery.backend.entity.Restaurant;
 import com.fooddelivery.backend.service.RestaurantService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,7 +26,7 @@ public class RestaurantController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Restaurant create(@RequestBody Restaurant restaurant) {
+    public Restaurant create(@Valid @RequestBody Restaurant restaurant) {
         return restaurantService.create(restaurant);
     }
 
@@ -35,7 +36,7 @@ public class RestaurantController {
     }
 
     @PutMapping("/{id}")
-    public Restaurant update(@PathVariable UUID id, @RequestBody Restaurant restaurant) {
+    public Restaurant update(@PathVariable UUID id, @Valid @RequestBody Restaurant restaurant) {
         return restaurantService.update(id, restaurant);
     }
 

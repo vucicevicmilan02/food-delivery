@@ -1,6 +1,8 @@
 package com.fooddelivery.backend.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -14,13 +16,18 @@ public class Restaurant {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @NotBlank
+    @Size(max = 100)
     @Column(nullable = false)
     private String name;
 
+    @NotBlank
+    @Size(max = 200)
     @Column(nullable = false)
     private String address;
 
     // @Column(nullable = true) --> nije obavezno kada nije false
+    @Size(max = 30)
     private String phone;
 
     @Column(nullable = false)

@@ -1,6 +1,9 @@
 package com.fooddelivery.backend.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 
 import java.util.UUID;
 
@@ -16,9 +19,12 @@ public class Category {
     @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
 
+    @NotBlank
+    @Size(max = 80)
     @Column(nullable = false)
     private String name;
 
+    @PositiveOrZero
     @Column(nullable = false)
     private int displayOrder;
 

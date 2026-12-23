@@ -2,6 +2,7 @@ package com.fooddelivery.backend.controller;
 
 import com.fooddelivery.backend.entity.MenuItem;
 import com.fooddelivery.backend.service.MenuItemService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class MenuItemController {
 
     @PostMapping("/categories/{id}/items")
     @ResponseStatus(HttpStatus.CREATED)
-    public MenuItem create(@PathVariable UUID id, @RequestBody MenuItem menuItem){
+    public MenuItem create(@PathVariable UUID id,@Valid @RequestBody MenuItem menuItem){
         return menuItemService.create(id, menuItem);
     }
 
@@ -29,7 +30,7 @@ public class MenuItemController {
     }
 
     @PutMapping("/menu-items/{id}")
-    public MenuItem update(@PathVariable UUID id, @RequestBody MenuItem menuItem){
+    public MenuItem update(@PathVariable UUID id,@Valid @RequestBody MenuItem menuItem){
         return menuItemService.update(id,menuItem);
     }
 
