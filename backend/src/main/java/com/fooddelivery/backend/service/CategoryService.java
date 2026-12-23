@@ -2,6 +2,7 @@ package com.fooddelivery.backend.service;
 
 import com.fooddelivery.backend.entity.Category;
 import com.fooddelivery.backend.entity.Restaurant;
+import com.fooddelivery.backend.exception.NotFoundException;
 import com.fooddelivery.backend.repository.CategoryRepository;
 import org.springframework.stereotype.Service;
 
@@ -32,7 +33,8 @@ public class CategoryService {
     }
 
     public Category getById(UUID id){
-        return categoryRepository.findById(id).orElseThrow();
+        return categoryRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Kategorija nije pronadjena:" + id));
     }
 
     public Category update(UUID id, Category category){

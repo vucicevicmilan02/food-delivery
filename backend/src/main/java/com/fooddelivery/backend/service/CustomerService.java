@@ -1,6 +1,7 @@
 package com.fooddelivery.backend.service;
 
 import com.fooddelivery.backend.entity.Customer;
+import com.fooddelivery.backend.exception.NotFoundException;
 import com.fooddelivery.backend.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +22,8 @@ public class CustomerService {
     }
 
     public Customer getById(UUID id){
-        return customerRepository.findById(id).orElseThrow();
+        return customerRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Kupac nije pronadjen: " + id));
     }
 
     public Customer create(Customer customer){

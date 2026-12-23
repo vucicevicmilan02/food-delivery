@@ -1,6 +1,7 @@
 package com.fooddelivery.backend.service;
 
 import com.fooddelivery.backend.entity.Restaurant;
+import com.fooddelivery.backend.exception.NotFoundException;
 import com.fooddelivery.backend.repository.RestaurantRepository;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +26,8 @@ public class RestaurantService {
     }
 
     public Restaurant getById(UUID id) {
-        return restaurantRepository.findById(id).orElseThrow();
+        return restaurantRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Restoran nije pronadjen: " + id));
     }
 
     public Restaurant update(UUID id, Restaurant restaurant) {

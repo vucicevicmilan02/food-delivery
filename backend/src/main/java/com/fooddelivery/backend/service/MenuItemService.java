@@ -2,6 +2,7 @@ package com.fooddelivery.backend.service;
 
 import com.fooddelivery.backend.entity.Category;
 import com.fooddelivery.backend.entity.MenuItem;
+import com.fooddelivery.backend.exception.NotFoundException;
 import com.fooddelivery.backend.repository.MenuItemRepository;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +29,8 @@ public class MenuItemService {
     }
 
     public MenuItem getById(UUID id){
-        return menuItemRepository.findById(id).orElseThrow();
+        return menuItemRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Jelo nije pronadjeno: " + id));
     }
 
     public MenuItem update(UUID id, MenuItem menuItem){
