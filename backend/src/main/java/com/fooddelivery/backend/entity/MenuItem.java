@@ -33,13 +33,9 @@ public class MenuItem {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
-    @NotNull
-    @Positive
     @Column(nullable = false)
     private BigDecimal price;
-
-    @NotBlank
-    @Size(max = 120)
+    
     @Column(nullable = false)
     private String name;
 

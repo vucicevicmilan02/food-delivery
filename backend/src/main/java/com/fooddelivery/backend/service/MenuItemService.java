@@ -1,5 +1,6 @@
 package com.fooddelivery.backend.service;
 
+import com.fooddelivery.backend.dto.MenuItemRequest;
 import com.fooddelivery.backend.dto.MenuItemResponse;
 import com.fooddelivery.backend.entity.Category;
 import com.fooddelivery.backend.entity.MenuItem;
@@ -23,9 +24,15 @@ public class MenuItemService {
     }
 
 
-    public MenuItemResponse create(UUID categoryId, MenuItem menuItem){
+    public MenuItemResponse create(UUID categoryId, MenuItemRequest request){
         Category category = categoryService.getById(categoryId);
+
+        MenuItem menuItem = new MenuItem();
         menuItem.setCategory(category);
+        menuItem.setName(request.name());
+        menuItem.setAvailable(request.available());
+        menuItem.setPrice(request.price());
+        menuItem.setDescription(request.description());
         return MenuItemResponse.from(menuItemRepository.save(menuItem));
     }
 
@@ -38,12 +45,12 @@ public class MenuItemService {
                 .orElseThrow(() -> new NotFoundException("Jelo nije pronadjeno: " + id));
     }
 
-    public MenuItemResponse update(UUID id, MenuItem menuItem){
+    public MenuItemResponse update(UUID id, MenuItemRequest request){
         MenuItem existing = findEntity(id);
-        existing.setName(menuItem.getName());
-        existing.setAvailable(menuItem.isAvailable());
-        existing.setPrice(menuItem.getPrice());
-        existing.setDescription(menuItem.getDescription());
+        existing.setName(request.name());
+        existing.setAvailable(request.available());
+        existing.setPrice(request.price());
+        existing.setDescription(request.description());
         return MenuItemResponse.from(menuItemRepository.save(existing));
     }
 

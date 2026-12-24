@@ -1,5 +1,6 @@
 package com.fooddelivery.backend.controller;
 
+import com.fooddelivery.backend.dto.MenuItemRequest;
 import com.fooddelivery.backend.dto.MenuItemResponse;
 import com.fooddelivery.backend.entity.MenuItem;
 import com.fooddelivery.backend.service.MenuItemService;
@@ -21,8 +22,8 @@ public class MenuItemController {
 
     @PostMapping("/categories/{id}/items")
     @ResponseStatus(HttpStatus.CREATED)
-    public MenuItemResponse create(@PathVariable UUID id,@Valid @RequestBody MenuItem menuItem){
-        return menuItemService.create(id, menuItem);
+    public MenuItemResponse create(@PathVariable UUID id,@Valid @RequestBody MenuItemRequest menuItemRequest){
+        return menuItemService.create(id, menuItemRequest);
     }
 
     @GetMapping("/menu-items/{id}")
@@ -31,8 +32,8 @@ public class MenuItemController {
     }
 
     @PutMapping("/menu-items/{id}")
-    public MenuItemResponse update(@PathVariable UUID id,@Valid @RequestBody MenuItem menuItem){
-        return menuItemService.update(id,menuItem);
+    public MenuItemResponse update(@PathVariable UUID id,@Valid @RequestBody MenuItemRequest menuItemRequest){
+        return menuItemService.update(id,menuItemRequest);
     }
 
     @DeleteMapping("/menu-items/{id}")
