@@ -132,3 +132,17 @@ VALUES ('Test Kupac', 'marko.petrovic@example.com', 'Novi Sad');
 **Zašto:** kolona `email` ima ograničenje `UNIQUE`, pa dva kupca ne mogu imati isti mejl. Mejl `marko.petrovic@example.com` već pripada postojećem kupcu.
 
 **Zašto je to dobro:** mejl služi kupcu za prijavu, pa mora jednoznačno da odredi jedan nalog. Usput sprečava i pravljenje duplih naloga, npr. radi zloupotrebe promocija.
+
+## Faza 2
+
+### Korak 19: smanjenje broja SQL upita
+
+**Problem:** Endpoint `GET /api/restaurants/{id}/menu` je pravio 3 SQL upita: za restoran, za kategoriju i za jelovnik.
+
+**Kako sam izmerio:** Uključio sam `spring.jpa.show-sql=true` i u konzoli prebrojao redove koji počinju sa `Hibernate: select`.
+
+**Rešenje:** Spojio sam upite za restoran i kategoriju u jedan, pomoću `join fetch`. join fetch u istom upitu učita kategorije i odmah u memoriju učita i povezani entitet, njihov restoran. Zato za restoran nije potreban poseban upit.
+
+**Poseban slučaj:** Upit `findWithRestaurant` vraća praznu listu i kad restoran nema kategorija i kad restoran ne postoji. Zato se tada poziva `findEntity`: ako restoran postoji, klijent dobija 200 i prazan meni, a ako ne postoji, 404.
+
+**Rezultat:** Sada su najviše 2 upita, a JSON koji klijent dobija je ostao isti.

@@ -43,7 +43,7 @@ public class RestaurantController {
     public MenuResponse getMenu(@PathVariable UUID id){
         return menuService.getMenu(id);
     }
-    
+
     @GetMapping("/{id}")
     public RestaurantResponse getById(@PathVariable UUID id){
         return restaurantService.getById(id);

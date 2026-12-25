@@ -4,7 +4,9 @@ import com.fooddelivery.backend.dto.CategoryResponse;
 import com.fooddelivery.backend.dto.MenuCategoryResponse;
 import com.fooddelivery.backend.dto.MenuItemResponse;
 import com.fooddelivery.backend.dto.MenuResponse;
+import com.fooddelivery.backend.entity.Category;
 import com.fooddelivery.backend.entity.Restaurant;
+import com.fooddelivery.backend.repository.CategoryRepository;
 import com.fooddelivery.backend.repository.MenuItemRepository;
 import org.springframework.stereotype.Service;
 
@@ -17,22 +19,27 @@ public class MenuService {
 
     private final RestaurantService restaurantService;
 
-    private final CategoryService categoryService;
+    private final CategoryRepository categoryRepository;
 
     private final MenuItemRepository menuItemRepository;
 
     public MenuService(RestaurantService restaurantService,
-                       CategoryService categoryService,
+                       CategoryRepository categoryRepository,
                        MenuItemRepository menuItemRepository){
         this.restaurantService = restaurantService;
-        this.categoryService = categoryService;
+        this.categoryRepository = categoryRepository;
         this.menuItemRepository = menuItemRepository;
     }
 
     public MenuResponse getMenu(UUID restaurantId){
-        Restaurant restaurant = restaurantService.findEntity(restaurantId);
+        List<Category> categories = categoryRepository.findWithRestaurant(restaurantId);
 
-        List<CategoryResponse> categories = categoryService.getByRestaurant(restaurantId);
+        if (categories.isEmpty()) {
+            Restaurant restaurant = restaurantService.findEntity(restaurantId);
+            return new MenuResponse(restaurantId, restaurant.getName(), List.of());
+        }
+
+        Restaurant restaurant = categories.get(0).getRestaurant();
 
         List<MenuItemResponse> allItems = menuItemRepository
                 .findByCategoryRestaurantIdOrderByName(restaurantId)
@@ -41,11 +48,11 @@ public class MenuService {
                 .toList();
 
         List<MenuCategoryResponse> menuCategories = new ArrayList<>();
-        for (CategoryResponse cat : categories) {
+        for (Category cat : categories) {
             List<MenuItemResponse> items = allItems.stream()
-                    .filter(item -> item.categoryId().equals(cat.id()))
+                    .filter(item -> item.categoryId().equals(cat.getId()))
                     .toList();
-            menuCategories.add(new MenuCategoryResponse(cat.id(), cat.name(), cat.displayOrder(), items));
+            menuCategories.add(new MenuCategoryResponse(cat.getId(), cat.getName(), cat.getDisplayOrder(), items));
         }
 
         return new MenuResponse(restaurantId, restaurant.getName(), menuCategories);
