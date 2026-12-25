@@ -19,12 +19,9 @@ public class Category {
     @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
 
-    @NotBlank
-    @Size(max = 80)
     @Column(nullable = false)
     private String name;
 
-    @PositiveOrZero
     @Column(nullable = false)
     private int displayOrder;
 

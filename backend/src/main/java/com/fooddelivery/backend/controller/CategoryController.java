@@ -1,5 +1,7 @@
 package com.fooddelivery.backend.controller;
 
+import com.fooddelivery.backend.dto.CategoryRequest;
+import com.fooddelivery.backend.dto.CategoryResponse;
 import com.fooddelivery.backend.entity.Category;
 import com.fooddelivery.backend.service.CategoryService;
 import jakarta.validation.Valid;
@@ -20,13 +22,14 @@ public class CategoryController {
 
     @PostMapping("/restaurants/{id}/categories")
     @ResponseStatus(HttpStatus.CREATED)
-    public Category create(@PathVariable UUID id, @Valid @RequestBody Category category){
-        return categoryService.create(id, category);
+    public CategoryResponse create(@PathVariable UUID id, @Valid @RequestBody CategoryRequest request){
+        return categoryService.create(id, request);
     }
 
+
     @PutMapping("/categories/{id}")
-    public Category update(@PathVariable UUID id, @Valid @RequestBody Category category){
-        return categoryService.update(id, category);
+    public CategoryResponse update(@PathVariable UUID id, @Valid @RequestBody CategoryRequest request){
+        return categoryService.update(id, request);
     }
 
     @DeleteMapping("/categories/{id}")

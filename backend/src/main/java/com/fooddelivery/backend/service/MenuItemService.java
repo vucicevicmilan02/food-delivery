@@ -25,7 +25,7 @@ public class MenuItemService {
 
 
     public MenuItemResponse create(UUID categoryId, MenuItemRequest request){
-        Category category = categoryService.getById(categoryId);
+        Category category = categoryService.findEntity(categoryId);
 
         MenuItem menuItem = new MenuItem();
         menuItem.setCategory(category);

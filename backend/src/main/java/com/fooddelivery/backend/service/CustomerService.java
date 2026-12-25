@@ -1,5 +1,7 @@
 package com.fooddelivery.backend.service;
 
+import com.fooddelivery.backend.dto.CustomerRequest;
+import com.fooddelivery.backend.dto.CustomerResponse;
 import com.fooddelivery.backend.entity.Customer;
 import com.fooddelivery.backend.exception.NotFoundException;
 import com.fooddelivery.backend.repository.CustomerRepository;
@@ -20,31 +22,41 @@ public class CustomerService {
         this.customerRepository = customerRepository;
     }
 
-    public Page<Customer> getAll(Pageable pageable){
-        return customerRepository.findAll(pageable);
+    public Page<CustomerResponse> getAll(Pageable pageable){
+        return customerRepository.findAll(pageable)
+                .map(customer -> CustomerResponse.from(customer));
     }
 
-    public Customer getById(UUID id){
-        return customerRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Kupac nije pronadjen: " + id));
+    public CustomerResponse getById(UUID id){
+        return CustomerResponse.from(findEntity(id));
     }
 
-    public Customer create(Customer customer){
-        return customerRepository.save(customer);
+    public CustomerResponse create(CustomerRequest request){
+        Customer customer = new Customer();
+        customer.setFullName(request.fullName());
+        customer.setEmail(request.email());
+        customer.setPhone(request.phone());
+        customer.setAddress(request.address());
+        return CustomerResponse.from(customerRepository.save(customer));
     }
 
-    public Customer update(UUID id, Customer customer){
-        Customer existing = getById(id);
-            existing.setFullName(customer.getFullName());
-            existing.setEmail(customer.getEmail());
-            existing.setPhone(customer.getPhone());
-            existing.setAddress(customer.getAddress());
-        return customerRepository.save(existing);
+    public CustomerResponse update(UUID id, CustomerRequest request){
+        Customer existing = findEntity(id);
+        existing.setFullName(request.fullName());
+        existing.setEmail(request.email());
+        existing.setPhone(request.phone());
+        existing.setAddress(request.address());
+        return CustomerResponse.from(customerRepository.save(existing));
     }
 
     public void delete(UUID id){
-        Customer existing = getById(id);
+        Customer existing = findEntity(id);
         customerRepository.delete(existing);
+    }
+
+    private Customer findEntity(UUID id){
+        return customerRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Kupac nije pronadjen: " + id));
     }
 
 }

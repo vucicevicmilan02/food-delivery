@@ -1,5 +1,7 @@
 package com.fooddelivery.backend.service;
 
+import com.fooddelivery.backend.dto.CategoryRequest;
+import com.fooddelivery.backend.dto.CategoryResponse;
 import com.fooddelivery.backend.entity.Category;
 import com.fooddelivery.backend.entity.Restaurant;
 import com.fooddelivery.backend.exception.NotFoundException;
@@ -22,30 +24,37 @@ public class CategoryService {
         this.restaurantService = restaurantService;
     }
 
-    public List<Category> getByRestaurant(UUID restaurantId){
-         return categoryRepository.findByRestaurantIdOrderByDisplayOrder(restaurantId);
+    public List<CategoryResponse> getByRestaurant(UUID restaurantId){
+        return categoryRepository.findByRestaurantIdOrderByDisplayOrder(restaurantId)
+                .stream()
+                .map(cat -> CategoryResponse.from(cat))
+                .toList();
     }
 
-    public Category create(UUID restaurantId, Category category){
-        Restaurant restaurant = restaurantService.getById(restaurantId);
+    public CategoryResponse create(UUID restaurantId, CategoryRequest request){
+        Restaurant restaurant = restaurantService.findEntity(restaurantId);
+
+        Category category = new Category();
         category.setRestaurant(restaurant);
-        return categoryRepository.save(category);
+        category.setName(request.name());
+        category.setDisplayOrder(request.displayOrder());
+        return CategoryResponse.from(categoryRepository.save(category));
     }
 
-    public Category getById(UUID id){
-        return categoryRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Kategorija nije pronadjena:" + id));
-    }
-
-    public Category update(UUID id, Category category){
-        Category existing = getById(id);
-        existing.setName(category.getName());
-        existing.setDisplayOrder(category.getDisplayOrder());
-        return categoryRepository.save(existing);
+    public CategoryResponse update(UUID id, CategoryRequest request){
+        Category existing = findEntity(id);
+        existing.setName(request.name());
+        existing.setDisplayOrder(request.displayOrder());
+        return CategoryResponse.from(categoryRepository.save(existing));
     }
 
     public void delete(UUID id){
-        Category existing = getById(id);
+        Category existing = findEntity(id);
         categoryRepository.delete(existing);
+    }
+
+    Category findEntity(UUID id){
+        return categoryRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Kategorija nije pronadjena: " + id));
     }
 }
