@@ -1,0 +1,413 @@
+{
+  "info": {
+    "_postman_id": "240996e8-3de2-46b1-b086-4859d86b3886",
+    "name": "Food Delivery API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54875265"
+  },
+  "item": [
+    {
+      "name": "Restorani",
+      "item": [
+        {
+          "name": "Dodaj restoran",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test Restoran\",\r\n  \"address\": \"Knez Mihailova 1, Beograd\",\r\n  \"phone\": \"011/555-0199\",\r\n  \"open\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/restaurants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "restaurants"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Nadji restoran",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Izmeni restoran",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test Restoran\",\r\n  \"address\": \"Knez Mihailova 1, Beograd\",\r\n  \"phone\": \"011/555-0199\",\r\n  \"open\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/restaurants/a4ba0a72-15a4-4255-9031-58f47068b962",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "restaurants",
+                "a4ba0a72-15a4-4255-9031-58f47068b962"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obrisi restoran",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/restaurants/a4ba0a72-15a4-4255-9031-58f47068b962",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "restaurants",
+                "a4ba0a72-15a4-4255-9031-58f47068b962"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Meni restorana",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/restaurants/ID_RESTORANA/menu",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "restaurants",
+                "ID_RESTORANA",
+                "menu"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Kupci",
+      "item": [
+        {
+          "name": "Dodaj musteriju",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Test Kupac\",\r\n  \"email\": \"test.duplikat@example.com\",\r\n  \"phone\": \"061123456\",\r\n  \"address\": \"Test ulica 2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Nadji musteriju",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/9894dc10-b223-49ec-a45c-acb95ae7df1f",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "customers",
+                "9894dc10-b223-49ec-a45c-acb95ae7df1f"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Izmeni musteriju",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Test Kupac\",\r\n  \"email\": \"test.kupac@example.com\",\r\n  \"phone\": \"060/555-0100\",\r\n  \"address\": \"Njegoseva 20, Beograd\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/9894dc10-b223-49ec-a45c-acb95ae7df1f",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "customers",
+                "9894dc10-b223-49ec-a45c-acb95ae7df1f"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obrisi musteriju",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/9894dc10-b223-49ec-a45c-acb95ae7df1f",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "customers",
+                "9894dc10-b223-49ec-a45c-acb95ae7df1f"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Kategorije",
+      "item": [
+        {
+          "name": "Dodaj kategoriju",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test kategorija\",\r\n  \"displayOrder\": 9\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/restaurants/ID_RESTORANA/categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "restaurants",
+                "ID_RESTORANA",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Izmeni kategoriju",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/categories/ID_KATEGORIJE",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "categories",
+                "ID_KATEGORIJE"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obrisi kategoriju",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/categories/ID_KATEGORIJE",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "categories",
+                "ID_KATEGORIJE"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Jelovnik",
+      "item": [
+        {
+          "name": "Dodaj jelo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test jelo\",\r\n  \"description\": \"Proba\",\r\n  \"price\": 450.00,\r\n  \"available\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/categories/ID_KATEGORIJE/items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "categories",
+                "ID_KATEGORIJE",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Nadji jelo",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Izmeni jelo",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test jelo\",\r\n  \"description\": \"Proba\",\r\n  \"price\": 450.00,\r\n  \"available\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/menu-items/ID_JELA",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "menu-items",
+                "ID_JELA"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/menu-items/ID_JELA",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "menu-items",
+                "ID_JELA"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
