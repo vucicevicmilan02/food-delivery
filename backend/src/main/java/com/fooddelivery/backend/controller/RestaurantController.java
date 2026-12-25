@@ -1,8 +1,10 @@
 package com.fooddelivery.backend.controller;
 
+import com.fooddelivery.backend.dto.MenuResponse;
 import com.fooddelivery.backend.dto.RestaurantRequest;
 import com.fooddelivery.backend.dto.RestaurantResponse;
 import com.fooddelivery.backend.entity.Restaurant;
+import com.fooddelivery.backend.service.MenuService;
 import com.fooddelivery.backend.service.RestaurantService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -19,9 +21,11 @@ import java.util.UUID;
 public class RestaurantController {
 
     private final RestaurantService restaurantService;
+    private final MenuService menuService;
 
-    public RestaurantController(RestaurantService restaurantService){
+    public RestaurantController(RestaurantService restaurantService, MenuService menuService){
         this.restaurantService = restaurantService;
+        this.menuService = menuService;
     }
 
     @GetMapping
@@ -35,6 +39,11 @@ public class RestaurantController {
         return restaurantService.create(request);
     }
 
+    @GetMapping("/{id}/menu")
+    public MenuResponse getMenu(@PathVariable UUID id){
+        return menuService.getMenu(id);
+    }
+    
     @GetMapping("/{id}")
     public RestaurantResponse getById(@PathVariable UUID id){
         return restaurantService.getById(id);
